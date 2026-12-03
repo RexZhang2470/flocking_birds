@@ -6,7 +6,7 @@
 <title>Murmuration · Bird Flocking Simulation</title>
 <style>
   :root {
-    --bg: #05070d;
+    --bg: #081d35;
     --ink: #ece6d8;
     --muted: #8d94a3;
     --accent: #d9a05b;
@@ -62,13 +62,14 @@
     pointer-events: none;
   }
 
-  .masthead::before {
-    content: "";
-    position: absolute;
-    inset: -48px -90px -56px -70px;
-    z-index: -1;
-    background: radial-gradient(ellipse at 34% 52%, rgba(4, 7, 13, 0.88) 0%, rgba(4, 7, 13, 0.58) 46%, rgba(4, 7, 13, 0) 78%);
+  .sky-scrim {
+    position: fixed;
+    inset: 0;
+    z-index: 3;
     pointer-events: none;
+    background:
+      linear-gradient(118deg, rgba(4, 12, 24, 0.52) 0%, rgba(4, 12, 24, 0.24) 26%, rgba(4, 12, 24, 0) 52%),
+      linear-gradient(0deg, rgba(4, 12, 24, 0.32) 0%, rgba(4, 12, 24, 0) 20%);
   }
 
   .eyebrow {
@@ -96,7 +97,7 @@
     font-weight: 300;
     font-size: 13px;
     line-height: 1.9;
-    color: #a2a9b7;
+    color: #b8c7d8;
     max-width: 340px;
     text-shadow: 0 1px 16px rgba(4, 7, 13, 0.85);
   }
@@ -110,7 +111,7 @@
     font-family: var(--mono);
     font-size: 10px;
     letter-spacing: 0.2em;
-    color: #6f7686;
+    color: #9fb4c9;
     text-align: right;
     line-height: 2.1;
     pointer-events: none;
@@ -119,7 +120,7 @@
   .stats b {
     font-weight: 400;
     letter-spacing: 0.12em;
-    color: #ddd6c7;
+    color: #eef4fa;
   }
 
   /* ---------- controls ---------- */
@@ -259,7 +260,7 @@
     font-family: var(--sans);
     font-size: 10.5px;
     letter-spacing: 0.06em;
-    color: #78808f;
+    color: #c7d6e4;
     pointer-events: none;
   }
 
@@ -267,18 +268,18 @@
     width: 3px;
     height: 3px;
     border-radius: 50%;
-    background: #4a5161;
+    background: #6d8399;
   }
 
   kbd {
     font-family: var(--mono);
     font-size: 9px;
     letter-spacing: 0.12em;
-    color: #b4bbc8;
+    color: #e8f1fa;
     padding: 2px 6px;
-    border: 1px solid rgba(236, 230, 216, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.26);
     border-radius: 2px;
-    background: rgba(255, 255, 255, 0.03);
+    background: rgba(255, 255, 255, 0.06);
   }
 
   /* ---------- paused ---------- */
@@ -381,6 +382,7 @@
 <body>
   <canvas id="stage" role="img" aria-label="Real-time canvas simulating a flock of birds"></canvas>
   <div class="vignette"></div>
+  <div class="sky-scrim"></div>
 
   <header class="masthead reveal">
     <p class="eyebrow">Boids · Flocking Simulation</p>
@@ -570,18 +572,18 @@
     }
 
     const g = ctx.createLinearGradient(0, 0, 0, H);
-    g.addColorStop(0, '#04060c');
-    g.addColorStop(0.5, '#0a1120');
-    g.addColorStop(1, '#131b2b');
+    g.addColorStop(0, '#071b33');
+    g.addColorStop(0.5, '#0f4a78');
+    g.addColorStop(1, '#2f84b5');
     bgGrad = g;
 
     const glow = ctx.createRadialGradient(
       W * 0.5, H * 1.08, 0,
       W * 0.5, H * 1.08, Math.max(W, H) * 0.8
     );
-    glow.addColorStop(0, 'rgba(255, 172, 104, 0.12)');
-    glow.addColorStop(0.45, 'rgba(255, 148, 92, 0.045)');
-    glow.addColorStop(1, 'rgba(255, 148, 92, 0)');
+    glow.addColorStop(0, 'rgba(196, 230, 255, 0.18)');
+    glow.addColorStop(0.45, 'rgba(170, 215, 250, 0.06)');
+    glow.addColorStop(1, 'rgba(170, 215, 250, 0)');
     glowGrad = glow;
 
     for (let i = 0; i < birds.length; i++) {

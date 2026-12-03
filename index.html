@@ -734,7 +734,7 @@
       if (b.y < -80) b.y = H + 80;
       else if (b.y > H + 80) b.y = -80;
 
-      b.phase += (5 + sp * 1.8) * 0.016 * dt;
+      b.phase += (1.6 + sp * 0.6) * 0.016 * dt;
     }
 
     for (let i = ripples.length - 1; i >= 0; i--) {

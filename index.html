@@ -6,11 +6,9 @@
 <title>Murmuration · Bird Flocking Simulation</title>
 <style>
   :root {
-    --bg: #081d35;
+    --bg: #6fb4dd;
     --ink: #ece6d8;
-    --muted: #8d94a3;
     --accent: #d9a05b;
-    --hair: rgba(236, 230, 216, 0.14);
     --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
     --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
     --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
@@ -44,14 +42,6 @@
     cursor: crosshair;
   }
 
-  .vignette {
-    position: fixed;
-    inset: 0;
-    z-index: 2;
-    pointer-events: none;
-    background: radial-gradient(ellipse at 50% 58%, rgba(0, 0, 0, 0) 38%, rgba(3, 5, 9, 0.6) 100%);
-  }
-
   /* ---------- masthead ---------- */
   .masthead {
     position: fixed;
@@ -68,8 +58,8 @@
     z-index: 3;
     pointer-events: none;
     background:
-      linear-gradient(118deg, rgba(4, 12, 24, 0.52) 0%, rgba(4, 12, 24, 0.24) 26%, rgba(4, 12, 24, 0) 52%),
-      linear-gradient(0deg, rgba(4, 12, 24, 0.32) 0%, rgba(4, 12, 24, 0) 20%);
+      linear-gradient(116deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.26) 28%, rgba(255, 255, 255, 0) 52%),
+      radial-gradient(ellipse at 86% 0%, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0) 52%);
   }
 
   .eyebrow {
@@ -77,8 +67,8 @@
     font-size: 10px;
     letter-spacing: 0.34em;
     text-transform: uppercase;
-    color: var(--accent);
-    opacity: 0.9;
+    color: #0b4a74;
+    opacity: 0.95;
   }
 
   h1 {
@@ -88,8 +78,8 @@
     line-height: 0.92;
     letter-spacing: -0.035em;
     margin: 18px 0 20px;
-    color: #f1ebdd;
-    text-shadow: 0 2px 40px rgba(0, 0, 0, 0.35);
+    color: #082f4b;
+    text-shadow: 0 2px 30px rgba(255, 255, 255, 0.4);
   }
 
   .sub {
@@ -97,9 +87,9 @@
     font-weight: 300;
     font-size: 13px;
     line-height: 1.9;
-    color: #b8c7d8;
+    color: #12496c;
     max-width: 340px;
-    text-shadow: 0 1px 16px rgba(4, 7, 13, 0.85);
+    text-shadow: 0 1px 14px rgba(255, 255, 255, 0.45);
   }
 
   /* ---------- stats ---------- */
@@ -111,7 +101,7 @@
     font-family: var(--mono);
     font-size: 10px;
     letter-spacing: 0.2em;
-    color: #9fb4c9;
+    color: #155073;
     text-align: right;
     line-height: 2.1;
     pointer-events: none;
@@ -120,7 +110,7 @@
   .stats b {
     font-weight: 400;
     letter-spacing: 0.12em;
-    color: #eef4fa;
+    color: #062c48;
   }
 
   /* ---------- controls ---------- */
@@ -131,10 +121,10 @@
     width: 272px;
     z-index: 6;
     padding: 18px 20px 14px;
-    background: linear-gradient(180deg, rgba(9, 13, 21, 0.58), rgba(9, 13, 21, 0.32));
+    background: linear-gradient(180deg, rgba(6, 30, 52, 0.86), rgba(6, 30, 52, 0.72));
     backdrop-filter: blur(18px) saturate(125%);
     -webkit-backdrop-filter: blur(18px) saturate(125%);
-    border-top: 1px solid var(--hair);
+    border-top: 1px solid rgba(255, 255, 255, 0.22);
     border-radius: 2px;
   }
 
@@ -147,7 +137,7 @@
     font-size: 9px;
     letter-spacing: 0.22em;
     text-transform: uppercase;
-    color: #7d8494;
+    color: #a6bccd;
   }
 
   .reset {
@@ -177,7 +167,7 @@
     font-family: var(--sans);
     font-size: 11px;
     letter-spacing: 0.08em;
-    color: #98a0ae;
+    color: #b0c4d4;
   }
 
   .row-top .val {
@@ -185,7 +175,7 @@
     font-size: 10px;
     letter-spacing: 0.08em;
     font-variant-numeric: tabular-nums;
-    color: #e3dccd;
+    color: #f1f6fa;
   }
 
   input[type="range"] {
@@ -204,13 +194,13 @@
     background: linear-gradient(
       90deg,
       var(--accent) 0 var(--p, 50%),
-      rgba(236, 230, 216, 0.16) var(--p, 50%) 100%
+      rgba(255, 255, 255, 0.22) var(--p, 50%) 100%
     );
   }
 
   input[type="range"]::-moz-range-track {
     height: 1px;
-    background: rgba(236, 230, 216, 0.16);
+    background: rgba(255, 255, 255, 0.22);
   }
 
   input[type="range"]::-moz-range-progress {
@@ -225,7 +215,7 @@
     margin-top: -4px;
     border: none;
     border-radius: 50%;
-    background: #efe5d2;
+    background: #f4f8fb;
     box-shadow: 0 0 0 0 rgba(217, 160, 91, 0);
     transition: background 0.25s ease, box-shadow 0.25s ease;
   }
@@ -260,7 +250,7 @@
     font-family: var(--sans);
     font-size: 10.5px;
     letter-spacing: 0.06em;
-    color: #c7d6e4;
+    color: #124c70;
     pointer-events: none;
   }
 
@@ -268,18 +258,18 @@
     width: 3px;
     height: 3px;
     border-radius: 50%;
-    background: #6d8399;
+    background: #2f6c95;
   }
 
   kbd {
     font-family: var(--mono);
     font-size: 9px;
     letter-spacing: 0.12em;
-    color: #e8f1fa;
+    color: #08304c;
     padding: 2px 6px;
-    border: 1px solid rgba(255, 255, 255, 0.26);
+    border: 1px solid rgba(8, 48, 76, 0.3);
     border-radius: 2px;
-    background: rgba(255, 255, 255, 0.06);
+    background: rgba(255, 255, 255, 0.35);
   }
 
   /* ---------- paused ---------- */
@@ -292,7 +282,7 @@
     font-family: var(--mono);
     font-size: 9px;
     letter-spacing: 0.36em;
-    color: var(--accent);
+    color: #08466e;
     opacity: 0;
     transition: opacity 0.3s ease, transform 0.3s ease;
     pointer-events: none;
@@ -381,7 +371,6 @@
 </head>
 <body>
   <canvas id="stage" role="img" aria-label="Real-time canvas simulating a flock of birds"></canvas>
-  <div class="vignette"></div>
   <div class="sky-scrim"></div>
 
   <header class="masthead reveal">
@@ -572,18 +561,18 @@
     }
 
     const g = ctx.createLinearGradient(0, 0, 0, H);
-    g.addColorStop(0, '#071b33');
-    g.addColorStop(0.5, '#0f4a78');
-    g.addColorStop(1, '#2f84b5');
+    g.addColorStop(0, '#2b7fbe');
+    g.addColorStop(0.5, '#69b2de');
+    g.addColorStop(1, '#d3ecfa');
     bgGrad = g;
 
     const glow = ctx.createRadialGradient(
       W * 0.5, H * 1.08, 0,
       W * 0.5, H * 1.08, Math.max(W, H) * 0.8
     );
-    glow.addColorStop(0, 'rgba(196, 230, 255, 0.18)');
-    glow.addColorStop(0.45, 'rgba(170, 215, 250, 0.06)');
-    glow.addColorStop(1, 'rgba(170, 215, 250, 0)');
+    glow.addColorStop(0, 'rgba(255, 255, 255, 0.42)');
+    glow.addColorStop(0.45, 'rgba(255, 255, 255, 0.12)');
+    glow.addColorStop(1, 'rgba(255, 255, 255, 0)');
     glowGrad = glow;
 
     for (let i = 0; i < birds.length; i++) {
@@ -811,16 +800,16 @@
       const r = ripples[i];
       ctx.beginPath();
       ctx.arc(r.x, r.y, r.r, 0, TAU);
-      ctx.strokeStyle = 'rgba(217, 160, 91, ' + (r.life * 0.4).toFixed(3) + ')';
+      ctx.strokeStyle = 'rgba(255, 255, 255, ' + (r.life * 0.5).toFixed(3) + ')';
       ctx.lineWidth = 1;
       ctx.stroke();
     }
 
     // bird silhouettes
-    ctx.fillStyle = '#fff8ea';
+    ctx.fillStyle = '#0b253c';
     for (let i = 0; i < birds.length; i++) {
       const b = birds[i];
-      drawBird(ctx, b, 0.5 + b.depth * 0.45);
+      drawBird(ctx, b, 0.55 + b.depth * 0.4);
     }
   }
 

@@ -323,6 +323,27 @@
     }
   }
 
+  .masthead,
+  .stats,
+  .hint,
+  .controls {
+    transition: opacity 0.4s ease;
+  }
+
+  body.is-ui-hidden .masthead,
+  body.is-ui-hidden .stats,
+  body.is-ui-hidden .hint,
+  body.is-ui-hidden .controls {
+    opacity: 0 !important;
+    pointer-events: none;
+  }
+
+  @media (max-width: 860px) {
+    .hint {
+      display: none;
+    }
+  }
+
   @media (max-width: 780px) {
     .masthead {
       max-width: 74vw;
@@ -394,6 +415,8 @@
     <span>Click to scatter</span>
     <span class="dot"></span>
     <span><kbd>Space</kbd> Pause</span>
+    <span class="dot"></span>
+    <span><kbd>S</kbd> Hide UI</span>
   </div>
 
   <aside class="controls reveal" aria-label="Flock parameters">
@@ -973,11 +996,17 @@
   });
 
   window.addEventListener('keydown', (e) => {
+    if (e.repeat) {
+      return;
+    }
     if (e.code === 'Space') {
       e.preventDefault();
       paused = !paused;
       document.body.classList.toggle('is-paused', paused);
       lastT = performance.now();
+    }
+    if (e.code === 'KeyS') {
+      document.body.classList.toggle('is-ui-hidden');
     }
   });
 

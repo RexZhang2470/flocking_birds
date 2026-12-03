@@ -848,15 +848,16 @@
   function drawBird(c, b, alpha) {
     const f = 0.5 + 0.5 * Math.abs(Math.sin(b.phase));
     const s = b.size;
+    const wing = s * 0.78;
 
     c.save();
     c.translate(b.x, b.y);
     c.rotate(Math.atan2(b.vy, b.vx));
     c.globalAlpha = alpha;
 
-    wingPath(c, s, f, -1);
+    wingPath(c, wing, f, -1);
     c.fill();
-    wingPath(c, s, f, 1);
+    wingPath(c, wing, f, 1);
     c.fill();
 
     // forked tail
